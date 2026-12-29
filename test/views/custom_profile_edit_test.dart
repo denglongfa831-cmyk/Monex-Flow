@@ -607,6 +607,8 @@ void main() {
             .descendant(of: picker, matching: find.byType(Scrollable))
             .first,
       );
+      await tester.ensureVisible(excludeHeader);
+      await tester.pumpAndSettle();
       await tester.tap(excludeHeader);
       await tester.pumpAndSettle();
       final info = find.descendant(
@@ -620,6 +622,8 @@ void main() {
             .descendant(of: picker, matching: find.byType(Scrollable))
             .first,
       );
+      await tester.ensureVisible(info);
+      await tester.pumpAndSettle();
       await tester.tap(info);
       await tester.pump();
       await tester.binding.handlePopRoute();
