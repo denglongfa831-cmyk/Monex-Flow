@@ -34,19 +34,22 @@ void main() {
     expect(LinkManager(), same(linkManager));
   });
 
-  test('notification navigation opens proxies without importing a profile', () async {
-    var opens = 0;
-    await linkManager.initAppLinksListen(
-      received.add,
-      openProxies: () => opens++,
-    );
+  test(
+    'notification navigation opens proxies without importing a profile',
+    () async {
+      var opens = 0;
+      await linkManager.initAppLinksListen(
+        received.add,
+        openProxies: () => opens++,
+      );
 
-    await emit('monexflow://open-proxies');
-    await emit('monexflow://install-config?url=https://example.com/a.yaml');
+      await emit('monexflow://open-proxies');
+      await emit('monexflow://install-config?url=https://example.com/a.yaml');
 
-    expect(opens, 1);
-    expect(received, ['https://example.com/a.yaml']);
-  });
+      expect(opens, 1);
+      expect(received, ['https://example.com/a.yaml']);
+    },
+  );
 
   test('an install-config link reports its url', () async {
     await listen();

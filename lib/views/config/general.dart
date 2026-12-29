@@ -362,10 +362,10 @@ class GeneralView extends ConsumerWidget {
       ),
       if (!system.isAndroid)
         _appSettingToggle(
-        title: (l) => l.autoCheckUpdate,
-        select: (state) => state.autoCheckUpdate,
-        update: (state, value) => state.copyWith(autoCheckUpdate: value),
-      ),
+          title: (l) => l.autoCheckUpdate,
+          select: (state) => state.autoCheckUpdate,
+          update: (state, value) => state.copyWith(autoCheckUpdate: value),
+        ),
     ];
   }
 
