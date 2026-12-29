@@ -596,12 +596,18 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text(l.addNodes));
       await tester.pumpAndSettle();
-      await tester.tap(
-        find.descendant(
-          of: picker,
-          matching: find.textContaining('${l.excludeFilter} ('),
-        ),
+      final excludeHeader = find.descendant(
+        of: picker,
+        matching: find.textContaining('${l.excludeFilter} ('),
       );
+      await tester.scrollUntilVisible(
+        excludeHeader,
+        200,
+        scrollable: find
+            .descendant(of: picker, matching: find.byType(Scrollable))
+            .first,
+      );
+      await tester.tap(excludeHeader);
       await tester.pumpAndSettle();
       final info = find.descendant(
         of: picker,
