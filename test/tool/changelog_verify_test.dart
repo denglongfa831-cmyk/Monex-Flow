@@ -162,6 +162,15 @@ void main() {
     expect(problems.single, contains('fix:$hidden'));
   });
 
+  test('a boundary tag missing from history does not break the build', () {
+    final versions = ChangelogBuilder(
+      git,
+      boundary: 'v0.9.0',
+    ).build().changelog.versions;
+
+    expect(versions.map((version) => version.tag), ['v1.1.0', 'v1.0.0']);
+  });
+
   test('a CHANGELOG.md that does not match the data is reported', () {
     final changelog = Changelog(
       versions: [

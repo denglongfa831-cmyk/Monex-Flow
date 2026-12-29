@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0 (2026-12-28)
+
+**Features**
+
+- Monex Flow 1.0.0, the mature release with smart connect, fluid cloud, live traffic and quick settings (11c0327)
+
 ## v0.9.4 (2026-11-19)
 
 **Features**
