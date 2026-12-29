@@ -336,13 +336,7 @@ class _FlowDisplayViewState extends State<FlowDisplayView> {
         onReorderItem: (from, to) {
           if (from != to) _move(order, from, to);
         },
-        proxyDecorator: (child, _, _) => DecoratedBox(
-          decoration: ShapeDecoration(
-            color: SurfaceLevel.floatingOf(colors).colorOf(colors),
-            shape: AppShape.md,
-          ),
-          child: child,
-        ),
+        proxyDecorator: commonProxyDecorator,
         itemBuilder: (context, index) {
           final field = order[index];
           return KeyedSubtree(

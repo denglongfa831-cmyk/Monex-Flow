@@ -172,11 +172,11 @@ void main() {
 
     await tester.tap(find.text('Open'));
     await tester.pump();
-    expect(_dialogScale(tester), closeTo(1.2, 0.001));
+    expect(_dialogScale(tester), closeTo(1.06, 0.001));
     expect(_dialogOpacity(tester), 0);
 
     await tester.pump(const Duration(milliseconds: 100));
-    expect(_dialogScale(tester), inExclusiveRange(1, 1.2));
+    expect(_dialogScale(tester), inExclusiveRange(1, 1.06));
     expect(_dialogOpacity(tester), inExclusiveRange(0, 1));
 
     await tester.pumpAndSettle();
