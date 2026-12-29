@@ -1,5 +1,4 @@
 @Timeout(Duration(minutes: 2))
-
 import 'dart:async';
 
 import 'package:fl_clash/common/app_localizations.dart';
